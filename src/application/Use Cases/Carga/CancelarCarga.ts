@@ -14,7 +14,7 @@ export class CancelarCarga {
 
       public async executar(_idAlvo: string, _usuario: IUsuario, _motivo: string, _cargaDTO: AtualizarStatusCargaDTO): Promise<void> {
 
-            if(this.validarNivelAcesso.executar(_usuario.perfilUsuario, enumNivelAcesso.INSPETOR_QUALIDADE)){
+            if(this.validarNivelAcesso.executar(_usuario.perfilUsuario, enumNivelAcesso.OPERADOR_PORTUARIO)){
 
                   const carga = await this._cargaRepositorie.buscarPorId(_idAlvo);
                   if(!carga){
@@ -23,10 +23,12 @@ export class CancelarCarga {
 
                   //ATUALIZA HISTORICO DA CARGA
                   carga.histórico.listaAtualizacoes.push( 
-                        new AtualizacaoHistorico(new Date(),_motivo, carga.status,enumStatusCarga.CANCELADA))
+                        new AtualizacaoHistorico(new Date(),_motivo, carga.status,enumStatusCarga.CANCELADA)
+                  )
 
                   //MUDA STATUS PRA BLOQUEADA
-                  const cargaManager = await new AtualizarStatusCarga(this._cargaRepositorie).executar(carga.id, _usuario.perfilUsuario, enumStatusCarga.CANCELADA, _cargaDTO);
+                  const cargaManager = await new AtualizarStatusCarga(this._cargaRepositorie).executar(
+                              carga.id, _usuario.perfilUsuario, enumStatusCarga.CANCELADA, _cargaDTO);
             }
       }
 

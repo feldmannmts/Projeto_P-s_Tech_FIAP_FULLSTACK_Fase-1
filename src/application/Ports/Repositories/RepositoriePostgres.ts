@@ -90,6 +90,25 @@ export class CargaQuimicaRepositoryPostgres implements ICargaRepository {
                         JSON.stringify(carga.histórico),
                   ]
             );
+
+            await pool.query(
+                  `INSERT INTO cargas_quimicas
+                  (id, codigo_carga, status, produto_id, quantidade, unidade_medida, origem_carga, destino_carga, responsavel_tecnico, documentos, historico)
+                  VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+                  [
+                        carga.id,
+                        carga.codigoCarga,
+                        carga.status,
+                        produtoId,
+                        carga.quantidade ?? 1,
+                        carga.unidadeMedida,
+                        carga.origemCarga,
+                        carga.destinoCarga,
+                        JSON.stringify(carga.responsavelTecnico),
+                        JSON.stringify(carga.listaDocumentosCarga),
+                        JSON.stringify(carga.histórico),
+                  ]
+            );
       }
 
       async buscarPorId(id: string): Promise<ICargaQuimica | null> {
@@ -159,6 +178,10 @@ export class CargaQuimicaRepositoryPostgres implements ICargaRepository {
                   histórico: row.historico,
                   listaDocumentosCarga: row.documentos,
                   responsavelTecnico: row.responsavel_tecnico,
+                  quantidade: Number(row.quantidade),
+                  dataEntrada: row.data_entrada,
+                  dataCriacao: row.data_criacao,
+                  dataAtualizacao: row.data_atualizacao,
             };
       }
 }

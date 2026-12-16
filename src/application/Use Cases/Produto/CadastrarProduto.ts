@@ -23,7 +23,7 @@ export class CadastrarProduto {
                   throw new Error("A classe de risco do produto químico é obrigatória.");
             }
 
-            if (this.validarPerfil.executar(_usuario, enumNivelAcesso.ADMINISTRADOR)) {
+            if (this.validarPerfil.executar(_usuario, enumNivelAcesso.OPERADOR_PORTUARIO)) {
                   const novoProdutoQuimico: IProdutoQuimico = new ProdutoQuimico(
                         _produtoDTO.nome,
                         _produtoDTO.codigoONU, 

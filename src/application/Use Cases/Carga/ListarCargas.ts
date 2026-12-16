@@ -11,7 +11,7 @@ export class ListarCargas {
 
 
       public async executar(_usuario: IPerfilUsuario): Promise<ICargaQuimica[]> {
-            if (this.validarNivelAcesso.executar(_usuario, enumNivelAcesso.OPERADOR_PORTUARIO)) {
+            if (this.validarNivelAcesso.executar(_usuario, enumNivelAcesso.DESPACHANTE)) {
                   const listaCargas = this._cargaRepositorie.listar();
                   return listaCargas;
             } else {

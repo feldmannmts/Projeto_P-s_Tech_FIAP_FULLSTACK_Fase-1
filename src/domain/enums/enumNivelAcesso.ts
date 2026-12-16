@@ -1,7 +1,8 @@
 export enum enumNivelAcesso {
-      OPERADOR_PORTUARIO,     //0
-      INSPETOR_QUALIDADE,     //1
-      RESPONSAVEL_TECNICO,    //2
-      GESTOR_OPERACIONAL,     //3
-      ADMINISTRADOR,          //4
+      DESPACHANTE = 0,         // 0 - Apenas consulta (GET)
+      OPERADOR_PORTUARIO = 1,  // 1 - Operador (mantém produtos, cargas e despachantes)
+      INSPETOR_QUALIDADE = 2,  // 2
+      RESPONSAVEL_TECNICO = 3, // 3
+      GESTOR_OPERACIONAL = 4,  // 4
+      ADMINISTRADOR = 5,       // 5 - Acesso total
 }

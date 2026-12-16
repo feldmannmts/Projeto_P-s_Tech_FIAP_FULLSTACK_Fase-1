@@ -10,6 +10,10 @@ export interface ICargaQuimica {
       codigoCarga: string; // PRECISA
       status: enumStatusCarga;
       listaProduto: IProdutoQuimico[];
+      quantidade?: number;
+      dataEntrada?: Date | string;
+      dataCriacao?: Date | string;
+      dataAtualizacao?: Date | string;
       unidadeMedida: string; 
       origemCarga: string; // PRECISA
       destinoCarga: string;// PRECISA

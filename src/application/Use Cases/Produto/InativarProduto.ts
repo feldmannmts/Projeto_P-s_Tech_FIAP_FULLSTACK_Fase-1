@@ -12,7 +12,7 @@ export class InativarProduto{
       public async executar(_usuario: IUsuario,
                         _idAlvo: string,
                         ){
-                  if (this.validarNivelAcesso.executar(_usuario.perfilUsuario, enumNivelAcesso.RESPONSAVEL_TECNICO)) {
+                  if (this.validarNivelAcesso.executar(_usuario.perfilUsuario, enumNivelAcesso.OPERADOR_PORTUARIO)) {
                         const produto = await this._produtoRepository.buscarPorId(_idAlvo);
 
                         if (!produto){

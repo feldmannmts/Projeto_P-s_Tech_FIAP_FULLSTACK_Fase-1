@@ -5,3 +5,4 @@ export interface IProdutoRepository {
       listar(): Promise<IProdutoQuimico[]>;
       atualizar(produto: IProdutoQuimico): Promise<void>;
 }
+

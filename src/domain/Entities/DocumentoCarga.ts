@@ -1,6 +1,6 @@
 import { IDocumentoCarga } from "./Aggregate Interfaces/IDocumentoCarga";
 
-class DocumentoCarga implements IDocumentoCarga {
+export class DocumentoCarga implements IDocumentoCarga {
       id = '';
       nome = '';
       descricao = '';

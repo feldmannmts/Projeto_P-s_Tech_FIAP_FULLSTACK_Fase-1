@@ -5,6 +5,6 @@ export interface IDocumentoCarga{
       validado: boolean;
       arquivo?: string;
 
-      setArquivo(arquivo: string): void;
-      getArquivo(): string | undefined;
+      setArquivo?(arquivo: string): void;
+      getArquivo?(): string | undefined;
 }

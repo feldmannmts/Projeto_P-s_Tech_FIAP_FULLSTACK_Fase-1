@@ -45,6 +45,19 @@ export async function inicializarBanco(): Promise<void> {
                   data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                   data_atualizacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
+
+            CREATE TABLE IF NOT EXISTS usuarios (
+                  id VARCHAR(100) PRIMARY KEY,
+                  nome VARCHAR(255) NOT NULL,
+                  email VARCHAR(255) UNIQUE NOT NULL,
+                  login VARCHAR(100) UNIQUE NOT NULL,
+                  senha_hash VARCHAR(255) NOT NULL,
+                  nome_perfil VARCHAR(50) NOT NULL,
+                  descricao_perfil VARCHAR(255),
+                  nivel_acesso INTEGER NOT NULL,
+                  data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                  data_atualizacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
       `;
 
       await pool.query(queryTabelas);

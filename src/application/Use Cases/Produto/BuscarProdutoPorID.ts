@@ -12,7 +12,7 @@ export class BuscarProdutoPorID{
       public async executar(_usuario: IUsuario,
                         _idAlvo: string,
                         ): Promise<IProdutoQuimico>{
-                  if (this.validarNivelAcesso.executar(_usuario.perfilUsuario, enumNivelAcesso.RESPONSAVEL_TECNICO)) {
+                  if (this.validarNivelAcesso.executar(_usuario.perfilUsuario, enumNivelAcesso.DESPACHANTE)) {
                         const produto = await this._produtoRepository.buscarPorId(_idAlvo);
                         if (!produto) throw new Error("Produto não encontrado.");
                         return produto;

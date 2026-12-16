@@ -15,7 +15,7 @@ export class AtualizarProduto {
                         _idAlvo: string,
                         _produtoDTO: AtualizarProdutoInputDTO): Promise<IProdutoQuimico>{
 
-            if (this.validarNivelAcesso.executar(_usuario.perfilUsuario, enumNivelAcesso.ADMINISTRADOR)) {
+            if (this.validarNivelAcesso.executar(_usuario.perfilUsuario, enumNivelAcesso.OPERADOR_PORTUARIO)) {
                   // 2. Busca o produto direto no repositório!
                   const produto = await this._produtoRepository.buscarPorId(_idAlvo);
                   if (!produto) {

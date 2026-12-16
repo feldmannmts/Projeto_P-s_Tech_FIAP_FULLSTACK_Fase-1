@@ -13,7 +13,7 @@ export class BloquearCarga {
 
       public async executar(_idAlvo: string, _usuario: IUsuario, _motivo: string, _cargaDTO: AtualizarStatusCargaDTO): Promise<void> {
 
-            if(this.validarNivelAcesso.executar(_usuario.perfilUsuario, enumNivelAcesso.INSPETOR_QUALIDADE)){
+            if(this.validarNivelAcesso.executar(_usuario.perfilUsuario, enumNivelAcesso.OPERADOR_PORTUARIO)){
 
                   const carga = await this._cargaRepositorie.buscarPorId(_idAlvo);
                   if(!carga){

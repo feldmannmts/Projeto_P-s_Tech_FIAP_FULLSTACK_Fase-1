@@ -20,7 +20,7 @@ export class ProdutoController{
       public cadastrarProduto = async (req: Request, res: Response): Promise<Response> =>{
             try{
                   const produtoDTO: CadastrarProdutoInputDTO = req.body;
-                  const usuarioMock = req.body.usuario;
+                  const usuarioMock = req.usuario!.perfilUsuario;
 
                   if(!produtoDTO.nome || !produtoDTO.classeRisco){
                         return res.status(400).json({ erro: "Nome e Classe de Risco são obrigatórios." })
@@ -41,7 +41,7 @@ export class ProdutoController{
                   }
 
                   const produtoDTO: AtualizarProdutoInputDTO = req.body;
-                  const userMock = req.body.usuario;
+                  const userMock = req.usuario as any;
                   const novoProduto = await this.atualizarProdutoUseCase.executar(userMock, id, produtoDTO)
                   
                   return res.status(200).json(novoProduto);
@@ -52,9 +52,9 @@ export class ProdutoController{
 
       public listarProdutos = async (req: Request, res: Response): Promise<Response> =>{
             try {
-                  const userMock = req.body.usuario;
+                  const userMock = req.usuario!.perfilUsuario;
                   const listaProdutos = await this.listarProdutosUseCase.executar(userMock);
-                  return res.status(201).json(listaProdutos);
+                  return res.status(200).json(listaProdutos);
             } catch (error: any) {
                   return res.status(400).json({erro: error.message}); 
 
@@ -64,7 +64,7 @@ export class ProdutoController{
       public buscarProdutoPorID = async (req: Request, res: Response): Promise<Response> =>{
             try {
                   const {id} = req.params;
-                  const userMock = req.body.usuario;
+                  const userMock = req.usuario as any;
 
                   if (typeof id !== "string") {
                         return res.status(400).json({ erro: "ID do produto inválido." });
@@ -85,7 +85,7 @@ export class ProdutoController{
                         return res.status(400).json({ erro: "ID do produto inválido." });
                   }
 
-                  const userMock = req.body.usuario;
+                  const userMock = req.usuario as any;
 
                   await this.inativarProdutoUseCase.executar(userMock, id)
                   return res.status(200).json(`Produto com a ID ${id} foi Inativado`);

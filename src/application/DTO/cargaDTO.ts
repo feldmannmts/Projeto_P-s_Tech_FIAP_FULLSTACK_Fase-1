@@ -15,6 +15,8 @@ export interface RegistrarCargaDTO {
       destinoCarga: string;
       quantidade: number;
       unidadeMedida: string;
+      responsavelTecnicoNome?: string;
+      documentacaoObrigatoria?: string;
 }
 export interface AtualizarStatusCargaDTO {
       novoStatus: enumStatusCarga;

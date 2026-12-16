@@ -20,13 +20,24 @@ import { CancelarCarga } from "../application/Use Cases/Carga/CancelarCarga";
 import { ValidarDocumentacao } from "../application/Use Cases/Carga/ValidarDocumentacao";
 import { ProdutoRepositoryPostgres, CargaQuimicaRepositoryPostgres } from "../application/Ports/Repositories/RepositoriePostgres";
 
+//Use Cases de Usuario
+import { UsuarioRepositoryPostgres } from "../application/Ports/Repositories/RepositorieUsuarioPostgres";
+import { CadastrarUsuario } from "../application/Use Cases/Usuario/CadastrarUsuario";
+import { ListarUsuarios } from "../application/Use Cases/Usuario/ListarUsuarios";
+import { EditarUsuario } from "../application/Use Cases/Usuario/EditarUsuario";
+import { ExcluirUsuario } from "../application/Use Cases/Usuario/ExcluirUsuario";
+import { AutenticarUsuario } from "../application/Use Cases/Usuario/AutenticarUsuario";
+
 // Controllers
 import { ProdutoController } from "../adapters/controllers/ProdutoController";
 import { CargaController } from "../adapters/controllers/CargaController";
+import { UsuarioController } from "../adapters/controllers/UsuarioController";
+
 
 // 1. Instâncias únicas dos Repositórios (Singletons)
 export const produtoRepository = new ProdutoRepositoryPostgres();
 export const cargaRepository = new CargaQuimicaRepositoryPostgres();
+export const usuarioRepository = new UsuarioRepositoryPostgres();
 
 // 2. Montagem dos Use Cases de Produto
 const cadastrarProdutoUC = new CadastrarProduto(produtoRepository);
@@ -45,7 +56,18 @@ const listarCargasUC = new ListarCargas(cargaRepository);
 const registrarCargaUC = new RegistrarCarga(cargaRepository, produtoRepository);
 const validarDocumentacaoUC = new ValidarDocumentacao(cargaRepository);
 
-// 4. Montagem e Exportação dos Controllers prontos para uso
+
+// 4. Montagem dos Use Cases de Usuario
+
+const cadastrarUsuarioUC = new CadastrarUsuario(usuarioRepository);
+const listarUsuariosUC = new ListarUsuarios(usuarioRepository);
+const editarUsuarioUC = new EditarUsuario(usuarioRepository);
+const excluirUsuarioUC = new ExcluirUsuario(usuarioRepository);
+const autenticarUsuarioUC = new AutenticarUsuario(usuarioRepository);
+
+
+
+// 5. Montagem e Exportação dos Controllers prontos para uso
 export const produtoController = new ProdutoController(
       cadastrarProdutoUC,
       listarProdutosUC,
@@ -63,4 +85,12 @@ export const cargaController = new CargaController(
       listarCargasUC,
       registrarCargaUC,
       validarDocumentacaoUC
+);
+
+export const usuarioController = new UsuarioController(
+      cadastrarUsuarioUC,
+      listarUsuariosUC,
+      editarUsuarioUC,
+      excluirUsuarioUC,
+      autenticarUsuarioUC
 );

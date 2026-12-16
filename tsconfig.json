@@ -1,6 +1,6 @@
 {
       "compilerOptions": {
-            "module": "commonjs",
+            "module": "ESNext",
             "esModuleInterop": true,
             "moduleResolution": "Bundler",
             "target": "ES2024",

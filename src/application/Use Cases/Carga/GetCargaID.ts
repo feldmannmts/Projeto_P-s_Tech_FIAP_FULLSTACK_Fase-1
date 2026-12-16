@@ -13,7 +13,7 @@ export class GetCargaId {
 
 
       public async executar(_idAlvo: string, _usuario: IPerfilUsuario): Promise<ICargaQuimica>  {
-            if (this.validarNivelAcesso.executar(_usuario, enumNivelAcesso.RESPONSAVEL_TECNICO)) {
+            if (this.validarNivelAcesso.executar(_usuario, enumNivelAcesso.DESPACHANTE)) {
                   const carga = await this._cargaRepositorie.buscarPorId(_idAlvo)
                   if(!carga){
                         throw new Error("Carga não encontrada.");

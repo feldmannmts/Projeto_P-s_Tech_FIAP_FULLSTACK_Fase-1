@@ -32,7 +32,7 @@ export class CargaController{
       public atualizarStatusCarga = async (req: Request, res: Response): Promise<Response> => {
             try {
                   const cargaDTO: AtualizarStatusCargaDTO = req.body
-                  const usuarioMock = req.body.usuario;
+                  const usuarioMock = req.usuario!.perfilUsuario;
                   const {id} = req.params;
 
                   if (typeof id !== "string") {
@@ -53,7 +53,7 @@ export class CargaController{
       public bloquearCarga = async (req: Request, res: Response): Promise<Response> =>{
             try {
                   const cargaDTO: AtualizarStatusCargaDTO = req.body
-                  const usuarioMock = req.body.usuario;
+                  const usuarioMock = req.usuario as any;
                   const {id} = req.params;
 
                   if (typeof id !== "string") {
@@ -74,7 +74,7 @@ export class CargaController{
       public cancelarCarga = async (req: Request, res: Response): Promise<Response> =>{
             try {
                   const cargaDTO: AtualizarStatusCargaDTO = req.body
-                  const usuarioMock = req.body.usuario;
+                  const usuarioMock = req.usuario as any;
                   const {id} = req.params;
 
                   if (typeof id !== "string") {
@@ -95,7 +95,7 @@ export class CargaController{
       public getCargaByID = async (req: Request, res: Response): Promise<Response> =>{
             try {
                   const {id} = req.params;
-                  const usuarioMock = req.body.usuario;
+                  const usuarioMock = req.usuario!.perfilUsuario;
 
 
                   if (typeof id !== "string") {
@@ -112,7 +112,7 @@ export class CargaController{
       public liberarCarga = async (req: Request, res: Response): Promise<Response> =>{
             try {
                   const cargaDTO: AtualizarStatusCargaDTO = req.body
-                  const usuarioMock = req.body.usuario;
+                  const usuarioMock = req.usuario as any;
                   const {id} = req.params;
 
                   if (typeof id !== "string") {
@@ -130,7 +130,7 @@ export class CargaController{
 
       public listarCargas = async (req: Request, res: Response): Promise<Response> =>{
             try {
-                  const usuarioMock = req.body.usuario;
+                  const usuarioMock = req.usuario!.perfilUsuario;
 
                   const listaCargas = await this.listarCargasUseCase.executar(usuarioMock);
                   return res.status(200).json(listaCargas);
@@ -143,7 +143,7 @@ export class CargaController{
       public registrarCarga = async (req: Request, res: Response): Promise<Response> => {
             try {
                   const novaCargaDTO: RegistrarCargaDTO = req.body;
-                  const usuario = req.body.usuario;
+                  const usuario = req.usuario as any;
                   const novaCarga = await this.registrarCargaUseCase.executar(usuario, novaCargaDTO);
                   return res.status(201).json(novaCarga);
             } catch (error: any) {
@@ -153,7 +153,7 @@ export class CargaController{
 
       public validarDocumentacao = async (req: Request, res: Response): Promise<Response> => {
             try {
-                  const usuarioMock = req.body.usuario;
+                  const usuarioMock = req.usuario as any;
                   const {idCarga} = req.params;
                   const {idDocumento} = req.params;
 

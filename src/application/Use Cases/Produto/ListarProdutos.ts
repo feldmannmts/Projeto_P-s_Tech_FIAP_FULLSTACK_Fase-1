@@ -9,7 +9,7 @@ export class ListarProdutos {
       constructor(private _produtoRepository: IProdutoRepository) {}
 
       public async executar(_usuario: IPerfilUsuario): Promise<IProdutoQuimico[]>{
-            if (this.validaNivelAcesso.executar(_usuario, enumNivelAcesso.RESPONSAVEL_TECNICO)) {
+            if (this.validaNivelAcesso.executar(_usuario, enumNivelAcesso.DESPACHANTE)) {
                   const listaProduto = await this._produtoRepository.listar();
                   return listaProduto;
             }
