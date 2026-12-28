@@ -1,0 +1,10 @@
+export const CARGO_STATUSES = [
+  'REGISTRADA',
+  'EM_ANALISE',
+  'LIBERADA',
+  'EM_MOVIMENTO',
+  'EM_INSPECAO',
+  'BLOQUEADA',
+  'CANCELADA',
+  'FINALIZADA',
+] as const;
