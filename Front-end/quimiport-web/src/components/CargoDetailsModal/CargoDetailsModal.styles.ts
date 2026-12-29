@@ -19,7 +19,7 @@ export const Overlay = styled.div`
 
 export const Modal = styled.div`
   width: 100%;
-  max-width: 680px;
+  max-width: 740px;
   max-height: 90dvh;
   background-color: #d9d9d9;
   color: #111111;
@@ -37,20 +37,26 @@ export const Header = styled.div`
 `;
 
 export const HeaderId = styled.span`
-  padding: 0.45rem 1.25rem;
+  max-width: 140px;
+  padding: 0.45rem 1rem;
   border-right: 1px solid #4a4a4a;
-  font-size: 1.75rem;
+  font-size: 1.35rem;
   display: flex;
   align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   @media (max-width: ${breakpoints.mobile}) {
-    padding: 0.4rem 0.75rem;
-    font-size: 1.25rem;
+    max-width: 100px;
+    padding: 0.4rem 0.65rem;
+    font-size: 1rem;
   }
 `;
 
 export const HeaderTitle = styled.h3`
   flex: 1;
+  min-width: 0;
   padding: 0.5rem 1rem;
   font-size: 1.15rem;
   font-weight: 400;
@@ -90,7 +96,7 @@ export const InfoSection = styled.div`
   border-bottom: 1px solid #4a4a4a;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.65rem;
 
   @media (max-width: ${breakpoints.mobile}) {
     padding: 0.75rem;
@@ -102,15 +108,33 @@ export const InfoRow = styled.div`
   align-items: center;
   flex-wrap: wrap;
   gap: 0.6rem;
-  font-size: 1rem;
+  font-size: 0.95rem;
 
   @media (max-width: ${breakpoints.mobile}) {
     font-size: 0.9rem;
   }
 `;
 
+export const InfoGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+
+  @media (max-width: ${breakpoints.mobile}) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const InfoField = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+`;
+
 export const FieldLabel = styled.span`
   min-width: 95px;
+  font-size: 0.85rem;
+  font-weight: 600;
 
   @media (max-width: ${breakpoints.mobile}) {
     min-width: 100%;
@@ -141,7 +165,7 @@ export const UpdateButton = styled(Button)`
 `;
 
 export const InfoInput = styled.input`
-  width: 220px;
+  width: 100%;
   padding: 0.25rem 0.5rem;
   border: 1px solid #4a4a4a;
   background-color: #d9d9d9;
@@ -151,10 +175,6 @@ export const InfoInput = styled.input`
   &:disabled {
     opacity: 1;
     cursor: default;
-  }
-
-  @media (max-width: ${breakpoints.mobile}) {
-    width: 100%;
   }
 `;
 
@@ -213,26 +233,48 @@ export const TableHeaderRow = styled.div`
   display: flex;
   border-bottom: 1px solid #4a4a4a;
   font-size: 0.85rem;
+  font-weight: 600;
 `;
 
 export const TableIdCell = styled.span`
-  width: 56px;
+  width: 96px;
   padding: 0.35rem 0.5rem;
   border-right: 1px solid #4a4a4a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
 
 export const TableDescCell = styled.span`
   flex: 1;
+  min-width: 0;
   padding: 0.35rem 0.6rem;
 `;
 
 export const TableBody = styled.div`
-  min-height: 170px;
-  max-height: 240px;
+  min-height: 150px;
+  max-height: 220px;
   overflow-y: auto;
 
   @media (max-width: ${breakpoints.mobile}) {
     min-height: 120px;
     max-height: 180px;
   }
+`;
+
+export const TableDataRow = styled.div`
+  display: flex;
+  border-bottom: 1px solid #8a8a8a;
+  font-size: 0.85rem;
+
+  &:last-child {
+    border-bottom: none;
+  }
+`;
+
+export const EmptyTableMessage = styled.p`
+  padding: 1rem;
+  text-align: center;
+  color: #4a4a4a;
+  font-size: 0.85rem;
 `;

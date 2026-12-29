@@ -10,6 +10,12 @@ export const Form = styled.form`
   gap: 1.25rem;
 `;
 
+export const ErrorMessage = styled.p`
+  color: #ff6b6b;
+  font-size: 0.875rem;
+  text-align: center;
+`;
+
 export const SubmitButton = styled(Button)`
   margin-top: 1.75rem;
 `;

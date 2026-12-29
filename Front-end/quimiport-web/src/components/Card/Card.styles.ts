@@ -16,10 +16,14 @@ export const Header = styled.div`
 
 export const HeaderId = styled.span`
   min-width: 56px;
-  padding: 0.45rem 0.9rem;
+  max-width: 96px;
+  padding: 0.45rem 0.75rem;
   border-right: 1px solid #4a4a4a;
   font-size: 1rem;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
 
 export const HeaderCode = styled.span`

@@ -27,8 +27,8 @@ export function Card({
   return (
     <Container>
       <Header>
-        <HeaderId>{id}</HeaderId>
-        <HeaderCode>{code}</HeaderCode>
+        <HeaderId title={String(id)}>{id}</HeaderId>
+        <HeaderCode title={code}>{code}</HeaderCode>
       </Header>
 
       <Body>

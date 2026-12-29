@@ -2,15 +2,22 @@ import { useState, type ReactElement } from 'react';
 import { CARGO_STATUSES } from '../../constants/cargoStatus';
 import type {
   CargoDetailsTab,
+  CargoDocument,
+  CargoHistoryEntry,
   CargoItem,
+  CargoResponsible,
   CargoStatus,
+  ProductItem,
 } from '../../types/models';
 import {
   CloseButton,
+  EmptyTableMessage,
   FieldLabel,
   Header,
   HeaderId,
   HeaderTitle,
+  InfoField,
+  InfoGrid,
   InfoInput,
   InfoRow,
   InfoSection,
@@ -19,6 +26,7 @@ import {
   StatusSelect,
   TabButton,
   TableBody,
+  TableDataRow,
   TableDescCell,
   TableHeaderRow,
   TableIdCell,
@@ -34,30 +42,143 @@ const TAB_COLUMNS: Record<CargoDetailsTab, string> = {
 };
 
 interface CargoDetailsModalProps {
-  id?: CargoItem['id'] | string;
+  id?: CargoItem['id'];
   code?: CargoItem['code'];
+  product?: CargoItem['product'];
   status?: CargoStatus | '';
+  quantity?: CargoItem['quantity'];
+  unit?: CargoItem['unit'];
   origin?: CargoItem['origin'];
   destination?: CargoItem['destination'];
+  entryDate?: CargoItem['entryDate'];
+  createdAt?: CargoItem['createdAt'];
+  updatedAt?: CargoItem['updatedAt'];
+  responsibleUser?: CargoResponsible;
+  products?: ProductItem[];
+  documents?: CargoDocument[];
+  history?: CargoHistoryEntry[];
   onClose: () => void;
 }
 
-// Exibe o pop-up com detalhes da carga, seleção de status e tabela de abas.
+// Formata datas ISO retornadas pela API para o padrão brasileiro.
+function formatDate(value?: string): string {
+  if (!value) {
+    return '-';
+  }
+
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) {
+    return value;
+  }
+
+  return parsed.toLocaleString('pt-BR');
+}
+
+// Exibe o pop-up com detalhes completos da carga, seleção de status e tabela de abas.
 export function CargoDetailsModal({
   id = 'ID',
   code = 'CÓDIGO DA CARGA',
+  product = '-',
   status = '',
+  quantity,
+  unit = '-',
   origin = 'ORIGEM DA CARGA',
   destination = 'DESTINO DA CARGA',
+  entryDate,
+  createdAt,
+  updatedAt,
+  responsibleUser,
+  products = [],
+  documents = [],
+  history = [],
   onClose,
 }: CargoDetailsModalProps): ReactElement {
   const [activeTab, setActiveTab] = useState<CargoDetailsTab>('produtos');
+
+  const responsibleLabel = responsibleUser
+    ? `${responsibleUser.nome} (${responsibleUser.email})`
+    : '-';
+
+  const quantityLabel = quantity !== undefined ? String(quantity) : '-';
+
+  // Monta as linhas da tabela conforme a aba selecionada.
+  function renderTabRows(): ReactElement {
+    if (activeTab === 'produtos') {
+      if (products.length === 0) {
+        return (
+          <EmptyTableMessage>
+            Nenhum produto associado a esta carga.
+          </EmptyTableMessage>
+        );
+      }
+
+      return (
+        <>
+          {products.map((item) => (
+            <TableDataRow key={item.id}>
+              <TableIdCell title={String(item.id)}>{item.id}</TableIdCell>
+              <TableDescCell>
+                {item.name} — {item.code} ({item.riskClass})
+              </TableDescCell>
+            </TableDataRow>
+          ))}
+        </>
+      );
+    }
+
+    if (activeTab === 'documentos') {
+      if (documents.length === 0) {
+        return (
+          <EmptyTableMessage>
+            Nenhum documento cadastrado para esta carga.
+          </EmptyTableMessage>
+        );
+      }
+
+      return (
+        <>
+          {documents.map((doc) => (
+            <TableDataRow key={doc.id}>
+              <TableIdCell title={String(doc.id)}>{doc.id}</TableIdCell>
+              <TableDescCell>
+                {doc.name}
+                {doc.description ? ` — ${doc.description}` : ''} [
+                {doc.validated ? 'Validado' : 'Pendente'}]
+              </TableDescCell>
+            </TableDataRow>
+          ))}
+        </>
+      );
+    }
+
+    if (history.length === 0) {
+      return (
+        <EmptyTableMessage>
+          Nenhuma atualização registrada no histórico.
+        </EmptyTableMessage>
+      );
+    }
+
+    return (
+      <>
+        {history.map((entry) => (
+          <TableDataRow key={entry.id}>
+            <TableIdCell title={String(entry.id)}>{entry.id}</TableIdCell>
+            <TableDescCell>
+              {formatDate(entry.date)} — {entry.previousStatus ?? '-'} →{' '}
+              {entry.newStatus ?? '-'}: {entry.description}
+            </TableDescCell>
+          </TableDataRow>
+        ))}
+      </>
+    );
+  }
 
   return (
     <Overlay onClick={onClose}>
       <Modal onClick={(event) => event.stopPropagation()}>
         <Header>
-          <HeaderId>{id}</HeaderId>
+          <HeaderId title={String(id)}>{id}</HeaderId>
           <HeaderTitle>Detalhes da Carga: {code}</HeaderTitle>
           <CloseButton
             type="button"
@@ -71,7 +192,7 @@ export function CargoDetailsModal({
         <InfoSection>
           <InfoRow>
             <FieldLabel>Status atual:</FieldLabel>
-            <StatusSelect defaultValue={status}>
+            <StatusSelect key={status} defaultValue={status}>
               <option value="" disabled>
                 STATUS DA CARGA
               </option>
@@ -84,15 +205,52 @@ export function CargoDetailsModal({
             <UpdateButton type="button">Alterar</UpdateButton>
           </InfoRow>
 
-          <InfoRow>
-            <FieldLabel>Origem:</FieldLabel>
-            <InfoInput type="text" value={origin} disabled />
-          </InfoRow>
+          <InfoGrid>
+            <InfoField>
+              <FieldLabel>Produto:</FieldLabel>
+              <InfoInput type="text" value={product} disabled />
+            </InfoField>
 
-          <InfoRow>
-            <FieldLabel>Destino:</FieldLabel>
-            <InfoInput type="text" value={destination} disabled />
-          </InfoRow>
+            <InfoField>
+              <FieldLabel>Responsável Técnico:</FieldLabel>
+              <InfoInput type="text" value={responsibleLabel} disabled />
+            </InfoField>
+
+            <InfoField>
+              <FieldLabel>Quantidade:</FieldLabel>
+              <InfoInput type="text" value={quantityLabel} disabled />
+            </InfoField>
+
+            <InfoField>
+              <FieldLabel>Unidade de Medida:</FieldLabel>
+              <InfoInput type="text" value={unit} disabled />
+            </InfoField>
+
+            <InfoField>
+              <FieldLabel>Origem:</FieldLabel>
+              <InfoInput type="text" value={origin} disabled />
+            </InfoField>
+
+            <InfoField>
+              <FieldLabel>Destino:</FieldLabel>
+              <InfoInput type="text" value={destination} disabled />
+            </InfoField>
+
+            <InfoField>
+              <FieldLabel>Data de Entrada:</FieldLabel>
+              <InfoInput type="text" value={formatDate(entryDate)} disabled />
+            </InfoField>
+
+            <InfoField>
+              <FieldLabel>Data de Criação:</FieldLabel>
+              <InfoInput type="text" value={formatDate(createdAt)} disabled />
+            </InfoField>
+
+            <InfoField>
+              <FieldLabel>Última Atualização:</FieldLabel>
+              <InfoInput type="text" value={formatDate(updatedAt)} disabled />
+            </InfoField>
+          </InfoGrid>
         </InfoSection>
 
         <TableWrapper>
@@ -125,7 +283,7 @@ export function CargoDetailsModal({
             <TableDescCell>{TAB_COLUMNS[activeTab]}</TableDescCell>
           </TableHeaderRow>
 
-          <TableBody />
+          <TableBody>{renderTabRows()}</TableBody>
         </TableWrapper>
       </Modal>
     </Overlay>

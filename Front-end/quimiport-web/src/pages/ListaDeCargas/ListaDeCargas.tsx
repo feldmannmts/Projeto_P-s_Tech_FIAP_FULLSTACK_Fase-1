@@ -5,44 +5,78 @@ import {
   type ReactElement,
 } from 'react';
 import { useLocation } from 'react-router';
+import { getCargos } from '../../api/api_functions';
 import { CargoCard } from '../../components/CargoCard/CargoCard';
 import { CargoDetailsModal } from '../../components/CargoDetailsModal/CargoDetailsModal';
 import { PageLayout } from '../../components/PageLayout/PageLayout';
 import { CARGO_STATUSES } from '../../constants/cargoStatus';
 import type {
+  AuthResponse,
   CargoItem,
   CargoStatus,
-  LoginCredentials,
 } from '../../types/models';
 import {
   CardsGrid,
+  FeedbackMessage,
   FilterInput,
   FilterSelect,
   FiltersRow,
 } from './ListaDeCargas.styles';
 
-const CARGOS: CargoItem[] = Array.from({ length: 20 }, (_, index) => ({
-  id: index,
-  status: CARGO_STATUSES[index % CARGO_STATUSES.length],
-}));
-
 const STATUS_PLACEHOLDER = '__placeholder__';
 
-// Página inicial que lista as cargas cadastradas com filtros e pop-up de detalhes.
+// Página inicial que lista as cargas cadastradas via API com filtros e pop-up de detalhes.
 export function ListaDeCargas(): ReactElement {
   const location = useLocation();
+  const [cargos, setCargos] = useState<CargoItem[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [errorMessage, setErrorMessage] = useState<string>('');
   const [idFilter, setIdFilter] = useState<string>('');
+  const [nameFilter, setNameFilter] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<
     CargoStatus | typeof STATUS_PLACEHOLDER
   >(STATUS_PLACEHOLDER);
   const [selectedCargo, setSelectedCargo] = useState<CargoItem | null>(null);
 
   useEffect(() => {
-    const loginState = location.state as LoginCredentials | null;
-    if (loginState) {
-      console.log('Dados do login:', loginState);
+    const authState = location.state as AuthResponse | null;
+    if (authState?.usuario) {
+      console.log('Usuário autenticado:', authState.usuario);
     }
   }, [location.state]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadCargos(): Promise<void> {
+      try {
+        setIsLoading(true);
+        setErrorMessage('');
+        const data = await getCargos();
+        if (isMounted) {
+          setCargos(data);
+        }
+      } catch (error) {
+        if (isMounted) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : 'Erro ao carregar a lista de cargas.';
+          setErrorMessage(message);
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadCargos();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Atualiza o filtro de status e restaura o placeholder quando o filtro é removido.
   function handleStatusFilterChange(
@@ -55,14 +89,22 @@ export function ListaDeCargas(): ReactElement {
     setStatusFilter(value);
   }
 
-  const trimmedIdFilter = idFilter.trim();
+  const trimmedIdFilter = idFilter.trim().toLowerCase();
+  const trimmedNameFilter = nameFilter.trim().toLowerCase();
   const activeStatusFilter =
     statusFilter === STATUS_PLACEHOLDER ? '' : statusFilter;
-  const filteredCargos = CARGOS.filter((cargo) => {
-    const matchesId = !trimmedIdFilter || String(cargo.id) === trimmedIdFilter;
+
+  const filteredCargos = cargos.filter((cargo) => {
+    const matchesId =
+      !trimmedIdFilter ||
+      String(cargo.id).toLowerCase().includes(trimmedIdFilter);
+    const matchesName =
+      !trimmedNameFilter ||
+      (cargo.code ?? '').toLowerCase().includes(trimmedNameFilter) ||
+      (cargo.product ?? '').toLowerCase().includes(trimmedNameFilter);
     const matchesStatus =
       !activeStatusFilter || cargo.status === activeStatusFilter;
-    return matchesId && matchesStatus;
+    return matchesId && matchesName && matchesStatus;
   });
 
   return (
@@ -76,7 +118,12 @@ export function ListaDeCargas(): ReactElement {
             value={idFilter}
             onChange={(event) => setIdFilter(event.target.value)}
           />
-          <FilterInput type="text" placeholder="Filtro por Nome" />
+          <FilterInput
+            type="text"
+            placeholder="Filtro por Nome"
+            value={nameFilter}
+            onChange={(event) => setNameFilter(event.target.value)}
+          />
           <FilterSelect
             aria-label="Filtro por Status"
             value={statusFilter}
@@ -95,21 +142,54 @@ export function ListaDeCargas(): ReactElement {
         </FiltersRow>
       }
     >
-      <CardsGrid>
-        {filteredCargos.map((cargo) => (
-          <CargoCard
-            key={cargo.id}
-            id={cargo.id}
-            status={cargo.status}
-            onDetailsClick={() => setSelectedCargo(cargo)}
-          />
-        ))}
-      </CardsGrid>
+      {isLoading && (
+        <FeedbackMessage>Carregando cargas cadastradas...</FeedbackMessage>
+      )}
+
+      {!isLoading && errorMessage && (
+        <FeedbackMessage $error role="alert">
+          {errorMessage}
+        </FeedbackMessage>
+      )}
+
+      {!isLoading && !errorMessage && filteredCargos.length === 0 && (
+        <FeedbackMessage>Nenhuma carga encontrada.</FeedbackMessage>
+      )}
+
+      {!isLoading && !errorMessage && filteredCargos.length > 0 && (
+        <CardsGrid>
+          {filteredCargos.map((cargo) => (
+            <CargoCard
+              key={cargo.id}
+              id={cargo.id}
+              code={cargo.code}
+              product={cargo.product}
+              status={cargo.status}
+              origin={cargo.origin}
+              destination={cargo.destination}
+              onDetailsClick={() => setSelectedCargo(cargo)}
+            />
+          ))}
+        </CardsGrid>
+      )}
 
       {selectedCargo && (
         <CargoDetailsModal
           id={selectedCargo.id}
+          code={selectedCargo.code}
+          product={selectedCargo.product}
           status={selectedCargo.status}
+          quantity={selectedCargo.quantity}
+          unit={selectedCargo.unit}
+          origin={selectedCargo.origin}
+          destination={selectedCargo.destination}
+          entryDate={selectedCargo.entryDate}
+          createdAt={selectedCargo.createdAt}
+          updatedAt={selectedCargo.updatedAt}
+          responsibleUser={selectedCargo.responsibleUser}
+          products={selectedCargo.products}
+          documents={selectedCargo.documents}
+          history={selectedCargo.history}
           onClose={() => setSelectedCargo(null)}
         />
       )}

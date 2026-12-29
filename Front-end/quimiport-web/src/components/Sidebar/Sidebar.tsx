@@ -24,6 +24,13 @@ export function Sidebar({
 }: SidebarProps): ReactElement {
   const navigate = useNavigate();
 
+  // Encerra a sessão local e retorna para a tela de login.
+  function handleLogout(): void {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('authUser');
+    navigate('/');
+  }
+
   return (
     <>
       <SidebarOverlay $isOpen={isOpen} onClick={onClose} />
@@ -54,7 +61,7 @@ export function Sidebar({
         </Nav>
 
         <SidebarFooter>
-          <Button type="button" variant="danger" onClick={() => navigate('/')}>
+          <Button type="button" variant="danger" onClick={handleLogout}>
             Sair
           </Button>
         </SidebarFooter>

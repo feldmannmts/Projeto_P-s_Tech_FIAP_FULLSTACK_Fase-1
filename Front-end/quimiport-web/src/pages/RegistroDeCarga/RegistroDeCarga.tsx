@@ -15,8 +15,12 @@ import {
   ProductsTableHeader,
 } from './RegistroDeCarga.styles';
 
-// Página de registro de novas cargas com formulário e tabela selecionável de produtos.
+// Página de registro de novas cargas com formulário e tabela selecionável de produtos ativos.
 export function RegistroDeCarga(): ReactElement {
+  const activeProducts = INITIAL_PRODUCTS.filter(
+    (product) => product.status === 'Ativo'
+  );
+
   return (
     <PageLayout
       title="Registro de Carga"
@@ -57,7 +61,7 @@ export function RegistroDeCarga(): ReactElement {
         <ProductsTableBox>
           <ProductsTableHeader>
             <span>Tabela de Produtos</span>
-            <span>Quantidade: {INITIAL_PRODUCTS.length}</span>
+            <span>Quantidade: {activeProducts.length}</span>
           </ProductsTableHeader>
 
           <ProductsTableBody>
@@ -73,7 +77,7 @@ export function RegistroDeCarga(): ReactElement {
                 </tr>
               </thead>
               <tbody>
-                {INITIAL_PRODUCTS.map((product) => (
+                {activeProducts.map((product) => (
                   <tr key={product.id}>
                     <td>
                       <ProductCheckbox

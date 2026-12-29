@@ -65,3 +65,9 @@ export const CardsGrid = styled.div`
     gap: 1rem;
   }
 `;
+
+export const FeedbackMessage = styled.p<{ $error?: boolean }>`
+  color: ${({ $error }) => ($error ? '#ff6b6b' : '#ffffff')};
+  font-size: 1rem;
+  padding: 1rem 0;
+`;
