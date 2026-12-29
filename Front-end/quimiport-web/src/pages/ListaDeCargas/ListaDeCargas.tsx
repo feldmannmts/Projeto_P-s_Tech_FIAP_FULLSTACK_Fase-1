@@ -9,19 +9,17 @@ import { CargoCard } from '../../components/CargoCard/CargoCard';
 import { CargoDetailsModal } from '../../components/CargoDetailsModal/CargoDetailsModal';
 import { PageLayout } from '../../components/PageLayout/PageLayout';
 import { CARGO_STATUSES } from '../../constants/cargoStatus';
+import type {
+  CargoItem,
+  CargoStatus,
+  LoginCredentials,
+} from '../../types/models';
 import {
   CardsGrid,
   FilterInput,
   FilterSelect,
   FiltersRow,
 } from './ListaDeCargas.styles';
-
-type CargoStatus = (typeof CARGO_STATUSES)[number];
-
-interface CargoItem {
-  id: number;
-  status: CargoStatus;
-}
 
 const CARGOS: CargoItem[] = Array.from({ length: 20 }, (_, index) => ({
   id: index,
@@ -34,12 +32,15 @@ const STATUS_PLACEHOLDER = '__placeholder__';
 export function ListaDeCargas(): ReactElement {
   const location = useLocation();
   const [idFilter, setIdFilter] = useState<string>('');
-  const [statusFilter, setStatusFilter] = useState<string>(STATUS_PLACEHOLDER);
+  const [statusFilter, setStatusFilter] = useState<
+    CargoStatus | typeof STATUS_PLACEHOLDER
+  >(STATUS_PLACEHOLDER);
   const [selectedCargo, setSelectedCargo] = useState<CargoItem | null>(null);
 
   useEffect(() => {
-    if (location.state) {
-      console.log('Dados do login:', location.state);
+    const loginState = location.state as LoginCredentials | null;
+    if (loginState) {
+      console.log('Dados do login:', loginState);
     }
   }, [location.state]);
 
@@ -47,7 +48,9 @@ export function ListaDeCargas(): ReactElement {
   function handleStatusFilterChange(
     event: ChangeEvent<HTMLSelectElement>
   ): void {
-    const value = event.target.value || STATUS_PLACEHOLDER;
+    const value = (event.target.value || STATUS_PLACEHOLDER) as
+      | CargoStatus
+      | typeof STATUS_PLACEHOLDER;
     event.target.value = value;
     setStatusFilter(value);
   }

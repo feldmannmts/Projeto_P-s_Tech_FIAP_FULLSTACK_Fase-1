@@ -4,7 +4,17 @@ import { AuthLayout } from '../../components/AuthLayout/AuthLayout';
 import { Button } from '../../components/Button/Button';
 import { Input } from '../../components/Input/Input';
 import { Select } from '../../components/Select/Select';
+import type { UserRoleOption } from '../../types/models';
 import { Actions, Form } from './Cadastro.styles';
+
+const USER_ROLES: readonly UserRoleOption[] = [
+  { value: 0, label: 'Despachante' },
+  { value: 1, label: 'Operador Portuário' },
+  { value: 2, label: 'Inspetor de Qualidade' },
+  { value: 3, label: 'Responsável Técnico' },
+  { value: 4, label: 'Gestor Operacional' },
+  { value: 5, label: 'Administrador' },
+];
 
 // Página de cadastro de novos usuários com seleção de cargo e retorno ao login.
 export function Cadastro(): ReactElement {
@@ -31,12 +41,11 @@ export function Cadastro(): ReactElement {
           <option value="" disabled>
             Selecione um cargo...
           </option>
-          <option value="0">Despachante</option>
-          <option value="1">Operador Portuário</option>
-          <option value="2">Inspetor de Qualidade</option>
-          <option value="3">Responsável Técnico</option>
-          <option value="4">Gestor Operacional</option>
-          <option value="5">Administrador</option>
+          {USER_ROLES.map((role) => (
+            <option key={role.value} value={role.value}>
+              {role.label}
+            </option>
+          ))}
         </Select>
 
         <Input

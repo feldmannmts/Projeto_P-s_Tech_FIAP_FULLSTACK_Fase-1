@@ -1,13 +1,14 @@
 import type { ReactElement } from 'react';
+import type { CargoItem, CargoStatus } from '../../types/models';
 import { Card } from '../Card/Card';
 
 interface CargoCardProps {
-  id?: string | number;
-  code?: string;
-  product?: string;
-  status?: string;
-  origin?: string;
-  destination?: string;
+  id?: CargoItem['id'] | string;
+  code?: CargoItem['code'];
+  product?: CargoItem['product'];
+  status?: CargoStatus;
+  origin?: CargoItem['origin'];
+  destination?: CargoItem['destination'];
   onDetailsClick?: () => void;
 }
 
@@ -16,7 +17,7 @@ export function CargoCard({
   id = 'ID',
   code = 'Código',
   product = 'Valor',
-  status = 'Valor',
+  status,
   origin = 'Valor',
   destination = 'Valor',
   onDetailsClick,
@@ -29,7 +30,7 @@ export function CargoCard({
       onActionClick={onDetailsClick}
     >
       <span>Produto: {product}</span>
-      <span>Status: {status}</span>
+      <span>Status: {status ?? 'Valor'}</span>
       <span>Origem: {origin}</span>
       <span>Destino: {destination}</span>
     </Card>

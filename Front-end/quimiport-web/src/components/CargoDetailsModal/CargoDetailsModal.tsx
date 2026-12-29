@@ -1,5 +1,10 @@
 import { useState, type ReactElement } from 'react';
 import { CARGO_STATUSES } from '../../constants/cargoStatus';
+import type {
+  CargoDetailsTab,
+  CargoItem,
+  CargoStatus,
+} from '../../types/models';
 import {
   CloseButton,
   FieldLabel,
@@ -22,20 +27,18 @@ import {
   UpdateButton,
 } from './CargoDetailsModal.styles';
 
-type TabKey = 'produtos' | 'documentos' | 'historico';
-
-const TAB_COLUMNS: Record<TabKey, string> = {
+const TAB_COLUMNS: Record<CargoDetailsTab, string> = {
   produtos: 'Produto',
   documentos: 'Documento',
   historico: 'Atualização',
 };
 
 interface CargoDetailsModalProps {
-  id?: string | number;
-  code?: string;
-  status?: string;
-  origin?: string;
-  destination?: string;
+  id?: CargoItem['id'] | string;
+  code?: CargoItem['code'];
+  status?: CargoStatus | '';
+  origin?: CargoItem['origin'];
+  destination?: CargoItem['destination'];
   onClose: () => void;
 }
 
@@ -48,7 +51,7 @@ export function CargoDetailsModal({
   destination = 'DESTINO DA CARGA',
   onClose,
 }: CargoDetailsModalProps): ReactElement {
-  const [activeTab, setActiveTab] = useState<TabKey>('produtos');
+  const [activeTab, setActiveTab] = useState<CargoDetailsTab>('produtos');
 
   return (
     <Overlay onClick={onClose}>

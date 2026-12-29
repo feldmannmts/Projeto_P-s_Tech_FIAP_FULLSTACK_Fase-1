@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactElement } from 'react';
 import { useNavigate } from 'react-router';
 import { AuthLayout } from '../../components/AuthLayout/AuthLayout';
 import { Input } from '../../components/Input/Input';
+import type { LoginCredentials } from '../../types/models';
 import { CreateAccountLink, Form, SubmitButton } from './Login.styles';
 
 // Página de login que valida o preenchimento dos campos e redireciona para a lista de cargas.
@@ -18,7 +19,8 @@ export function Login(): ReactElement {
       return;
     }
 
-    navigate('/cargas', { state: { email, password } });
+    const credentials: LoginCredentials = { email, password };
+    navigate('/cargas', { state: credentials });
   }
 
   return (

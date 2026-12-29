@@ -1,11 +1,8 @@
 import { useState, type ChangeEvent, type ReactElement } from 'react';
 import { PageLayout } from '../../components/PageLayout/PageLayout';
 import { ProductCard } from '../../components/ProductCard/ProductCard';
-import {
-  INITIAL_PRODUCTS,
-  PRODUCT_STATUSES,
-  type ProductItem,
-} from '../../constants/products';
+import { INITIAL_PRODUCTS, PRODUCT_STATUSES } from '../../constants/products';
+import type { ProductItem, ProductStatus } from '../../types/models';
 import {
   CardsGrid,
   FilterInput,
@@ -19,10 +16,12 @@ const STATUS_PLACEHOLDER = '__placeholder__';
 export function ListaDeProdutos(): ReactElement {
   const [products, setProducts] = useState<ProductItem[]>(INITIAL_PRODUCTS);
   const [idFilter, setIdFilter] = useState<string>('');
-  const [statusFilter, setStatusFilter] = useState<string>(STATUS_PLACEHOLDER);
+  const [statusFilter, setStatusFilter] = useState<
+    ProductStatus | typeof STATUS_PLACEHOLDER
+  >(STATUS_PLACEHOLDER);
 
   // Alterna o status do produto selecionado entre Ativo e Desativado.
-  function handleToggleProductStatus(id: number): void {
+  function handleToggleProductStatus(id: ProductItem['id']): void {
     setProducts((current) =>
       current.map((product) =>
         product.id === id
@@ -39,7 +38,9 @@ export function ListaDeProdutos(): ReactElement {
   function handleStatusFilterChange(
     event: ChangeEvent<HTMLSelectElement>
   ): void {
-    const value = event.target.value || STATUS_PLACEHOLDER;
+    const value = (event.target.value || STATUS_PLACEHOLDER) as
+      | ProductStatus
+      | typeof STATUS_PLACEHOLDER;
     event.target.value = value;
     setStatusFilter(value);
   }

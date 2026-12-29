@@ -1,4 +1,6 @@
-export const RISK_CLASSES = [
+import type { ProductItem, ProductStatus, RiskClass } from '../types/models';
+
+export const RISK_CLASSES: readonly RiskClass[] = [
   'NENHUM',
   'CLASSE_1 - Explosivos',
   'CLASSE_2 - Gases',
@@ -9,19 +11,12 @@ export const RISK_CLASSES = [
   'CLASSE_7 - Radioativos',
   'CLASSE_8 - Corrossivos',
   'CLASSE_9 - Outros',
-] as const;
+];
 
-export const PRODUCT_STATUSES = ['Ativo', 'Desativado'] as const;
-
-export type ProductStatus = (typeof PRODUCT_STATUSES)[number];
-
-export interface ProductItem {
-  id: number;
-  code: string;
-  name: string;
-  riskClass: (typeof RISK_CLASSES)[number];
-  status: ProductStatus;
-}
+export const PRODUCT_STATUSES: readonly ProductStatus[] = [
+  'Ativo',
+  'Desativado',
+];
 
 export const INITIAL_PRODUCTS: ProductItem[] = Array.from(
   { length: 20 },

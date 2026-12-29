@@ -1,4 +1,6 @@
-export const CARGO_STATUSES = [
+import type { CargoStatus } from '../types/models';
+
+export const CARGO_STATUSES: readonly CargoStatus[] = [
   'REGISTRADA',
   'EM_ANALISE',
   'LIBERADA',
@@ -7,4 +9,4 @@ export const CARGO_STATUSES = [
   'BLOQUEADA',
   'CANCELADA',
   'FINALIZADA',
-] as const;
+];

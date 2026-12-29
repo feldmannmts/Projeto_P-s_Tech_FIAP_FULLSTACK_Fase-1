@@ -1,12 +1,17 @@
 import type { ReactElement } from 'react';
+import type {
+  ProductItem,
+  ProductStatus,
+  RiskClass,
+} from '../../types/models';
 import { Card } from '../Card/Card';
 
 interface ProductCardProps {
-  id?: string | number;
-  code?: string;
-  name?: string;
-  riskClass?: string;
-  status?: string;
+  id?: ProductItem['id'] | string;
+  code?: ProductItem['code'];
+  name?: ProductItem['name'];
+  riskClass?: RiskClass;
+  status?: ProductStatus;
   onToggleClick?: () => void;
 }
 
@@ -15,8 +20,8 @@ export function ProductCard({
   id = 'ID',
   code = 'Código',
   name = 'Valor',
-  riskClass = 'Valor',
-  status = 'Valor',
+  riskClass,
+  status,
   onToggleClick,
 }: ProductCardProps): ReactElement {
   return (
@@ -27,8 +32,8 @@ export function ProductCard({
       onActionClick={onToggleClick}
     >
       <span>Nome: {name}</span>
-      <span>Classe de Risco: {riskClass}</span>
-      <span>Status: {status}</span>
+      <span>Classe de Risco: {riskClass ?? 'Valor'}</span>
+      <span>Status: {status ?? 'Valor'}</span>
     </Card>
   );
 }
