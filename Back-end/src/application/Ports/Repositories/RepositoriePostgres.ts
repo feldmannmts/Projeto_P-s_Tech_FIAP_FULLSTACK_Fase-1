@@ -73,23 +73,6 @@ export class ProdutoRepositoryPostgres implements IProdutoRepository {
 export class CargaQuimicaRepositoryPostgres implements ICargaRepository {
       async salvar(carga: ICargaQuimica): Promise<void> {
             const produtoId = carga.listaProduto[0]?.id;
-            await pool.query(
-                  `INSERT INTO cargas_quimicas
-                  (id, codigo_carga, status, produto_id, unidade_medida, origem_carga, destino_carga, responsavel_tecnico, documentos, historico)
-                  VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
-                  [
-                        carga.id,
-                        carga.codigoCarga,
-                        carga.status,
-                        produtoId,
-                        carga.unidadeMedida,
-                        carga.origemCarga,
-                        carga.destinoCarga,
-                        JSON.stringify(carga.responsavelTecnico),
-                        JSON.stringify(carga.listaDocumentosCarga),
-                        JSON.stringify(carga.histórico),
-                  ]
-            );
 
             await pool.query(
                   `INSERT INTO cargas_quimicas

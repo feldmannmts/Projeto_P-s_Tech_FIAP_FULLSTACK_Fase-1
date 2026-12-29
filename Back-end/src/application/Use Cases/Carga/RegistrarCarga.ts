@@ -20,18 +20,28 @@ export class RegistrarCarga {
             if (!_novaCargaDTO.quantidade || _novaCargaDTO.quantidade <= 0) {
                   throw new Error("A quantidade da carga deve ser maior que zero.");
             }
-            if(_novaCargaDTO.responsavelTecnicoId !== _usuario.id && _novaCargaDTO.responsavelTecnicoNome !== _usuario.nome){
-                  throw new Error("O usuário logado não é o responsável técnico da carga.");
+            const responsavelInformado =
+                  _novaCargaDTO.responsavelTecnicoNome?.trim() ||
+                  _novaCargaDTO.responsavelTecnicoId?.trim();
+
+            if (!responsavelInformado) {
+                  throw new Error("O responsável técnico da carga é obrigatório.");
             }
 
             const produto = await this._produtoRepositorie.buscarPorId(_novaCargaDTO.produtoId);
             if (!produto) {
                   throw new Error("Produto químico associado não encontrado.");
             }
+
+            const responsavelTecnico = {
+                  ..._usuario,
+                  nome: _novaCargaDTO.responsavelTecnicoNome?.trim() || _usuario.nome,
+            };
+
             const novaCarga = new CargaQuimica(
                   Date.now().toString(),
                   _novaCargaDTO.codigoCarga,
-                  _usuario,
+                  responsavelTecnico,
                   _novaCargaDTO.origemCarga,
                   _novaCargaDTO.destinoCarga,
                   produto,
