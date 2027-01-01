@@ -2,13 +2,17 @@ name: QuimiPort CI Pipeline
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "fase3" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "fase3" ]
 
 jobs:
-  test-and-validate:
+  backend-ci:
+    name: Back-end (TypeScript + Jest)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./Back-end
 
     steps:
       - name: 1. Checkout do código
@@ -19,9 +23,37 @@ jobs:
         with:
           node-version: 22
           cache: "npm"
+          cache-dependency-path: ./Back-end/package-lock.json
 
-      - name: 3. Instalar dependências
+      - name: 3. Instalar dependências do Back-end
         run: npm install
 
-      - name: 4. Executar suíte de testes automatizados (Jest)
+      - name: 4. Validar tipagem TypeScript
+        run: npx tsc --noEmit
+
+      - name: 5. Executar suíte de testes automatizados (Jest)
         run: npm test
+
+  frontend-ci:
+    name: Front-end (React + Vite Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./Front-end/quimiport-web
+
+    steps:
+      - name: 1. Checkout do código
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: ./Front-end/quimiport-web/package-lock.json
+
+      - name: 3. Instalar dependências do Front-end
+        run: npm install
+
+      - name: 4. Validar compilação e build (Vite)
+        run: npm run build

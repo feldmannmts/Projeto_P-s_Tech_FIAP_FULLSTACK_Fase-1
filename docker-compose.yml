@@ -16,7 +16,7 @@ services:
       retries: 5
 
   api:
-    build: .
+    build: ./Back-end
     container_name: quimiport_api
     restart: always
     ports:
@@ -27,8 +27,20 @@ services:
       DB_USER: postgres
       DB_PASSWORD: postgrespassword
       DB_NAME: quimiport
-      JWT_SECRET: 123456
+      JWT_SECRET: quimiport_super_secret_fase3_2026
       JWT_EXPIRES_IN: 8h
     depends_on:
       db:
         condition: service_healthy
+
+  frontend:
+    build:
+      context: ./Front-end/quimiport-web
+      args:
+        VITE_API_URL: http://localhost:35500
+    container_name: quimiport_web
+    restart: always
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
